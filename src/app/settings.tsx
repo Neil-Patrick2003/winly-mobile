@@ -68,7 +68,7 @@ export default function SettingsScreen() {
 
         <View className="flex-row items-center gap-4 py-3">
           <View className="flex-1">
-            <Text className="font-heading-bold text-base leading-6 text-ink">
+            <Text className="font-body-semibold text-[15px] leading-5 text-ink">
               Show exact date and time
             </Text>
             <Text className="font-sans text-sm leading-5 text-ink-muted">
