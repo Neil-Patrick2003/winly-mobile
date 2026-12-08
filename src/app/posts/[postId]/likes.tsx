@@ -10,7 +10,7 @@ import { useAuth } from '@/lib/auth-context';
 import { useConfirm } from '@/lib/confirm';
 import { useFeed } from '@/lib/feed-context';
 import { fetchPostLikes, setFollowing as setFollowingRemote, type PostLiker } from '@/lib/posts';
-import { timeAgo } from '@/lib/time';
+import { useTimeLabel } from '@/lib/time';
 import { useToast } from '@/lib/toast';
 import { goBack } from '@/lib/navigation';
 
@@ -27,6 +27,7 @@ const AVATAR = 44;
  * shared one would have to grow a prop for every difference.
  */
 function LikerRow({ person }: { person: PostLiker }) {
+  const timeLabel = useTimeLabel();
   const theme = useTheme();
   const { token, user } = useAuth();
   const { followState, setFollowed } = useFeed();
@@ -107,7 +108,7 @@ function LikerRow({ person }: { person: PostLiker }) {
             {/* `username` is nullable, and a bare "@" would read as a bug. */}
             {person.username ? `@${person.username}` : ''}
             {person.username && person.liked_at ? ' · ' : ''}
-            {person.liked_at ? timeAgo(person.liked_at) : ''}
+            {person.liked_at ? timeLabel(person.liked_at) : ''}
           </Text>
         </View>
       </Pressable>

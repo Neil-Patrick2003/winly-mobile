@@ -19,7 +19,7 @@ import {
   type StoryReactionType,
   type StoryReel,
 } from '@/lib/stories';
-import { timeAgo } from '@/lib/time';
+import { useTimeLabel } from '@/lib/time';
 import { goBack } from '@/lib/navigation';
 
 /** How long one story holds the screen before the next one takes over. */
@@ -194,6 +194,7 @@ function ReactionButton({
  * deep link and from a rail tap alike.
  */
 export default function StoryViewerScreen() {
+  const timeLabel = useTimeLabel();
   const { userId } = useLocalSearchParams<{ userId: string }>();
   const insets = useSafeAreaInsets();
   const { token, user } = useAuth();
@@ -580,7 +581,7 @@ export default function StoryViewerScreen() {
               {isMine ? 'Your story' : (author?.full_name ?? '')}
             </Text>
             <Text className="font-sans text-[12px] leading-4 text-white/70">
-              {timeAgo(current.created_at)}
+              {timeLabel(current.created_at)}
             </Text>
           </View>
 

@@ -10,6 +10,7 @@ export type ProfileUpdate = {
   /** `null` clears it; an empty bio is a valid profile. */
   bio?: string | null;
   is_private?: boolean;
+  show_exact_times?: boolean;
   /**
    * A picked photo to upload, or `null` to take the current one down.
    *

@@ -21,7 +21,7 @@ import { useAuth } from '@/lib/auth-context';
 import { useFeed } from '@/lib/feed-context';
 import { fetchUserPosts, humanizeMovementType, type Post, type Win } from '@/lib/posts';
 import { standingToday } from '@/lib/progress';
-import { timeAgo } from '@/lib/time';
+import { useTimeLabel } from '@/lib/time';
 import { useWeekProgress } from '@/lib/use-week-progress';
 
 /** The coral the destructive action is drawn in. */
@@ -89,6 +89,7 @@ function winTitle(post: Post) {
 
 /** A win in the list: what it was, when, and how it landed. */
 function WinRow({ post }: { post: Post }) {
+  const timeLabel = useTimeLabel();
   const [win] = post.wins as (Win | undefined)[];
   const pillar = win ? PILLAR_THEME[win.type] : null;
 
@@ -121,7 +122,7 @@ function WinRow({ post }: { post: Post }) {
         <Text
           numberOfLines={1}
           className="mt-0.5 font-sans text-[13px] leading-[18px] text-ink-muted">
-          {timeAgo(post.created_at)}
+          {timeLabel(post.created_at)}
           {/* The first by name and the rest by count — a win shared with ten
               circles should not push its own title off the row. */}
           {post.circles?.length
@@ -430,6 +431,32 @@ export default function ProfileScreen() {
             <Text className="font-body-semibold text-[15px] leading-5 text-ink">Saved</Text>
             <Text numberOfLines={1} className="mt-0.5 font-sans text-[13px] leading-[18px] text-ink-muted">
               Wins you kept to come back to
+            </Text>
+          </View>
+          <SymbolView
+            name={{ ios: 'chevron.right', android: 'chevron_right', web: 'chevron_right' }}
+            size={14}
+            tintColor={Colors.light.textSecondary}
+          />
+        </Pressable>
+
+        {/* Account preferences — how times are shown, and whatever joins it. */}
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Settings"
+          onPress={() => router.push('/settings')}
+          className="mx-4 mt-3 flex-row items-center gap-3 rounded-3xl bg-surface-card px-4 py-3.5 active:opacity-70">
+          <View className="h-11 w-11 items-center justify-center rounded-2xl bg-surface-selected">
+            <SymbolView
+              name={{ ios: 'gearshape', android: 'settings', web: 'settings' }}
+              size={20}
+              tintColor={Colors.light.textSecondary}
+            />
+          </View>
+          <View className="flex-1">
+            <Text className="font-body-semibold text-[15px] leading-5 text-ink">Settings</Text>
+            <Text numberOfLines={1} className="mt-0.5 font-sans text-[13px] leading-[18px] text-ink-muted">
+              Display preferences
             </Text>
           </View>
           <SymbolView

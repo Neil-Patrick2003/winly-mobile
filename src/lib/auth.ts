@@ -51,6 +51,12 @@ export type User = {
   has_new_story_activity: boolean;
   bio: string | null;
   is_private: boolean;
+  /**
+   * Show the full date and time ("Dec 8, 2026, 6:32 AM") instead of how long
+   * ago ("14m ago"). A display preference from Settings, kept on the account
+   * so it follows the person across devices. Read it through `useTimeLabel`.
+   */
+  show_exact_times: boolean;
   /** Null until the emailed verification link is followed. Informational only —
    *  nothing in the API gates on it yet. */
   email_verified_at: string | null;

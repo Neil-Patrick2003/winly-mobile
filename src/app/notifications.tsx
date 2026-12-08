@@ -28,7 +28,7 @@ import {
   type AppNotification,
 } from '@/lib/notifications';
 import { ImageWithPlaceholder } from '@/components/ui/image';
-import { timeAgo } from '@/lib/time';
+import { useTimeLabel } from '@/lib/time';
 import { useLiveNotifications } from '@/lib/use-live-notifications';
 import { useToast } from '@/lib/toast';
 import { goBack } from '@/lib/navigation';
@@ -63,6 +63,7 @@ function NotificationRow({
   /** Settle this row as read the moment it is acted on. */
   onOpen: (id: string) => void;
 }) {
+  const timeLabel = useTimeLabel();
   const kind = KIND[item.type as keyof typeof KIND];
 
   const open = () => {
@@ -114,7 +115,7 @@ function NotificationRow({
       <View className="flex-1">
         <Text className="font-sans text-[15px] leading-[21px] text-ink">{item.message}</Text>
         <Text className="mt-0.5 font-sans text-[12px] leading-4 text-ink-muted">
-          {timeAgo(item.created_at)}
+          {timeLabel(item.created_at)}
         </Text>
       </View>
     </Pressable>
@@ -133,6 +134,7 @@ function NotificationRow({
  * is also the record of who did what.
  */
 export default function NotificationsScreen() {
+  const timeLabel = useTimeLabel();
   const insets = useSafeAreaInsets();
   const theme = useTheme();
   const { token } = useAuth();
@@ -355,7 +357,7 @@ export default function NotificationsScreen() {
                           </Text>
                         </Text>
                         <Text className="mt-0.5 font-sans text-[12px] leading-4 text-ink-muted">
-                          {timeAgo(item.created_at)}
+                          {timeLabel(item.created_at)}
                         </Text>
                       </View>
                     </View>
