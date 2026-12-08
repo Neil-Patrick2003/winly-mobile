@@ -8,12 +8,13 @@ import { ImageWithPlaceholder } from '@/components/ui/image';
 import { useTheme } from '@/hooks/use-theme';
 import { useAuth } from '@/lib/auth-context';
 import { fetchStoryViewers, reactionEmoji, type StoryViewer } from '@/lib/stories';
-import { timeAgo } from '@/lib/time';
+import { useTimeLabel } from '@/lib/time';
 import { goBack } from '@/lib/navigation';
 
 const AVATAR = 40;
 
 function ViewerRow({ viewer }: { viewer: StoryViewer }) {
+  const timeLabel = useTimeLabel();
   const name = viewer.full_name;
 
   return (
@@ -53,7 +54,7 @@ function ViewerRow({ viewer }: { viewer: StoryViewer }) {
       ) : null}
 
       <Text className="font-sans text-[12px] leading-4 text-ink-muted">
-        {timeAgo(viewer.viewed_at)}
+        {timeLabel(viewer.viewed_at)}
       </Text>
     </View>
   );

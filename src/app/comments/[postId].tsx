@@ -32,7 +32,7 @@ import {
   type Comment,
   type Post,
 } from '@/lib/posts';
-import { timeAgo } from '@/lib/time';
+import { useTimeLabel } from '@/lib/time';
 import { useToast } from '@/lib/toast';
 import { goBack } from '@/lib/navigation';
 
@@ -94,6 +94,7 @@ function CommentRow({
   onSave: (text: string) => Promise<boolean>;
   onDelete: () => void;
 }) {
+  const timeLabel = useTimeLabel();
   const theme = useTheme();
   const muted = useResolveClassNames('text-ink-muted').color;
   const [editing, setEditing] = useState(false);
@@ -137,7 +138,7 @@ function CommentRow({
           <Text numberOfLines={1} className="flex-1 font-sans text-[12px] leading-4 text-ink-muted">
             {/* `username` is nullable, and a bare "@" would look like a bug. */}
             {comment.author.username ? `@${comment.author.username} · ` : ''}
-            {timeAgo(comment.created_at)}
+            {timeLabel(comment.created_at)}
             {edited ? ' · edited' : ''}
           </Text>
           {items.length > 0 && !editing ? (

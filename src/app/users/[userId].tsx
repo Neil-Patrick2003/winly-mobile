@@ -27,7 +27,7 @@ import {
   type Win,
 } from '@/lib/posts';
 import { fetchUserProfile, type PublicProfile } from '@/lib/profile';
-import { timeAgo } from '@/lib/time';
+import { useTimeLabel } from '@/lib/time';
 import { useToast } from '@/lib/toast';
 import { goBack } from '@/lib/navigation';
 
@@ -88,6 +88,7 @@ function winTitle(post: Post) {
 }
 
 function WinRow({ post }: { post: Post }) {
+  const timeLabel = useTimeLabel();
   const [win] = post.wins as (Win | undefined)[];
   const pillar = win ? PILLAR_THEME[win.type] : null;
 
@@ -114,7 +115,7 @@ function WinRow({ post }: { post: Post }) {
         <Text
           numberOfLines={1}
           className="mt-0.5 font-sans text-[13px] leading-[18px] text-ink-muted">
-          {timeAgo(post.created_at)}
+          {timeLabel(post.created_at)}
           {post.circles?.length
             ? ` · ${post.circles[0].name}${
                 post.circles.length > 1 ? ` +${post.circles.length - 1}` : ''

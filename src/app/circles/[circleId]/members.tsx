@@ -20,7 +20,7 @@ import {
   type CircleMember,
 } from '@/lib/circles';
 import type { UserSummary } from '@/lib/stories';
-import { timeAgo } from '@/lib/time';
+import { useTimeLabel } from '@/lib/time';
 import { useConfirm } from '@/lib/confirm';
 import { goBack } from '@/lib/navigation';
 import { useToast } from '@/lib/toast';
@@ -52,6 +52,7 @@ function Avatar({ uri, name }: { uri: string | null; name: string }) {
  * "manage" screen would be this list twice, and the two would drift.
  */
 export default function CircleMembersScreen() {
+  const timeLabel = useTimeLabel();
   const { circleId } = useLocalSearchParams<{ circleId: string }>();
   const insets = useSafeAreaInsets();
   const theme = useTheme();
@@ -345,7 +346,7 @@ export default function CircleMembersScreen() {
                   ) : null}
                 </View>
                 <Text className="font-sans text-[12px] leading-4 text-ink-muted">
-                  Joined {timeAgo(item.joined_at)}
+                  Joined {timeLabel(item.joined_at)}
                 </Text>
               </View>
 

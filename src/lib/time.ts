@@ -1,3 +1,5 @@
+import { useAuth } from '@/lib/auth-context';
+
 /**
  * How long ago something happened, at a glance.
  *
@@ -32,4 +34,35 @@ export function timeAgo(iso: string) {
     month: 'short',
     day: 'numeric',
   });
+}
+
+/**
+ * The full date and time, for people who would rather read the clock than the
+ * interval: "Dec 8, 2026, 6:32 AM".
+ *
+ * The year is always included — without it a post from last December and one
+ * from this December read the same — and the device's locale decides the order
+ * and the 12/24-hour clock.
+ */
+export function exactTime(iso: string) {
+  return new Date(iso).toLocaleString(undefined, {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+  });
+}
+
+/**
+ * The time formatter the signed-in user asked for in Settings.
+ *
+ * Every screen that shows when something happened goes through this rather
+ * than calling `timeAgo` directly, so flipping the setting changes the whole
+ * app at once — a feed in exact dates beside comments in "14m ago" would be
+ * the two-clocks problem all over again.
+ */
+export function useTimeLabel(): (iso: string) => string {
+  const { user } = useAuth();
+  return user?.show_exact_times ? exactTime : timeAgo;
 }

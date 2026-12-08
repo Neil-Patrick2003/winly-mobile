@@ -34,7 +34,7 @@ import {
   type Win,
 } from '@/lib/posts';
 import { goBack } from '@/lib/navigation';
-import { timeAgo } from '@/lib/time';
+import { useTimeLabel } from '@/lib/time';
 import { useToast } from '@/lib/toast';
 
 /**
@@ -578,6 +578,7 @@ export function PostCard({
   post: Post;
   variant?: 'feed' | 'detail';
 }) {
+  const timeLabel = useTimeLabel();
   const detail = variant === 'detail';
   const { user, token } = useAuth();
   const {
@@ -933,7 +934,7 @@ export function PostCard({
               organise, they do not restrict — and it is the way back in. */}
           <View className="mt-0.5 flex-row items-center gap-1.5">
             <Text className="font-sans text-[13px] leading-[18px] text-ink-muted">
-              {timeAgo(post.created_at)}
+              {timeLabel(post.created_at)}
             </Text>
 
             {circles.length > 0 ? (
